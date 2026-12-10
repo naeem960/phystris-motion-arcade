@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10111a"><meta name="description" content="A motion-controlled falling-block arcade game. Play with your camera, keyboard, or touch.">
+<title>Phystris — Motion Arcade</title><link rel="icon" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top"><div class="shell nav"><a class="brand" href="./" aria-label="Phystris home"><i aria-hidden="true">▦</i> PHYSTRIS<span>.</span></a><nav aria-label="Main"><button data-dialog="modes">Modes</button><button data-dialog="scores">Scores</button><button data-dialog="help">How to play</button></nav><button class="settings" data-dialog="settings" aria-label="Settings">⚙ <span>Settings</span></button></div></header>
+<main class="shell">
+<section class="intro"><div><div class="kicker">● &nbsp; MOTION ARCADE</div><h1>Move to play<span>.</span></h1><p>A falling-block arcade game that moves with you.</p></div><button class="mode-select" data-dialog="modes"><span>GAME MODE</span><strong id="mode-name">Classic Motion</strong><b aria-hidden="true">⌄</b></button></section>
+<section class="station" aria-label="Game station">
+<aside class="left">
+<section class="card score-card"><h2>Score</h2><strong id="score">000000</strong><div class="best">BEST <b id="best">0</b></div></section>
+<section class="card meter"><div><h2>Level</h2><strong id="level">01</strong></div><div><h2>Lines</h2><strong id="lines">00</strong></div></section>
+<section class="card hold-card"><h2>Hold <kbd>C</kbd></h2><canvas id="hold" width="100" height="50" aria-label="Held piece"></canvas></section>
+<section class="card runtime"><h2>Run time</h2><strong id="time">00:00</strong><p id="combo"></p></section>
+</aside>
+<div class="center"><div class="board-top"><span><i></i> PLAYFIELD</span><div><button id="restart" aria-label="Restart game" title="Restart">↻</button><button id="pause" aria-label="Pause game" title="Pause">Ⅱ</button></div></div>
+<div class="board-wrap"><canvas id="board" width="260" height="520" aria-label="Falling-block game board"></canvas><div id="overlay" class="overlay"><div class="ready-icon" aria-hidden="true">▦</div><div class="kicker" id="overlay-label">CLASSIC MOTION</div><h2 id="overlay-title">Ready to play?</h2><p id="overlay-info">Move your body or use the keys.<br>Stack blocks and clear complete rows.</p><button id="play" class="primary">▶ &nbsp; Play now</button><button id="camera-play" class="secondary">Use camera</button></div></div>
+<div class="touch" aria-label="Game controls"><button data-action="left" aria-label="Move left">←</button><button data-action="right" aria-label="Move right">→</button><button data-action="ccw" aria-label="Rotate counterclockwise">↶</button><button data-action="cw" aria-label="Rotate clockwise">↷</button><button data-action="down" aria-label="Soft drop">↓</button><button data-action="drop" aria-label="Hard drop">⤓</button><button data-action="hold" aria-label="Hold piece">C</button></div></div>
+<aside class="right">
+<section class="card"><h2>Next pieces</h2><div class="previews"><canvas width="90" height="43" aria-label="Next piece"></canvas><canvas width="90" height="43" aria-label="Second upcoming piece"></canvas><canvas width="90" height="43" aria-label="Third upcoming piece"></canvas></div></section>
+<section class="card camera-card"><h2>Motion camera</h2><div class="camera-feed"><video id="video" autoplay muted playsinline hidden></video><div id="camera-placeholder" aria-hidden="true"><span>◎</span></div></div><p id="tracking" role="status">Camera off</p><button id="camera-toggle" class="secondary">Enable camera</button></section>
+<section class="card hints"><h2>Quick controls</h2><dl><div><dt>Move</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div><div><dt>Rotate</dt><dd><kbd>Z</kbd> <kbd>↑</kbd></dd></div><div><dt>Soft drop</dt><dd><kbd>↓</kbd></dd></div><div><dt>Hard drop</dt><dd><kbd>Space</kbd></dd></div></dl></section>
+</aside></section>
+</main>
+<footer class="shell"><span>PHYSTRIS<span class="mint">.</span> &nbsp; / &nbsp; MOTION ARCADE</span><div><button data-dialog="privacy">Privacy</button><button data-dialog="credits">Credits</button></div></footer>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-content"></div></dialog>
+<script type="module" src="./src/app.mjs"></script>
+</body></html>
