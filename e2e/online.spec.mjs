@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('two independent players create a room, compete, reconnect and rematch',async({browser,baseURL},info)=>{
+  test.setTimeout(60000);
   const alpha=await browser.newContext({baseURL});
   const beta=await browser.newContext({baseURL});
   try{

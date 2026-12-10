@@ -1,5 +1,5 @@
 const name='phystris-shell-v1';
-const shell=['./','./index.html','./style.css','./manifest.webmanifest','./icon.svg',
+const shell=['./','./style.css','./manifest.webmanifest','./icon.svg',
   ...['app','camera','engine','gestures','render','storage','audio','online'].map(id=>'./src/'+id+'.mjs')];
 self.addEventListener('install',event=>event.waitUntil(caches.open(name).then(cache=>cache.addAll(shell))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -13,7 +13,7 @@ self.addEventListener('fetch',event=>{
   const pose=url.href.startsWith('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/') ||
     url.href.startsWith('https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/');
   if(request.mode==='navigate' && url.origin===self.location.origin){
-    event.respondWith(fetch(request).catch(()=>caches.match('./index.html')));return;
+    event.respondWith(fetch(request).catch(()=>caches.match('./')));return;
   }
   if(local || pose) event.respondWith((async()=>{
     const cache=await caches.open(name);
