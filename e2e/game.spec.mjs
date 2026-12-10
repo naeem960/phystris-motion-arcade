@@ -18,15 +18,17 @@ for(const [width,height] of sizes) test('ready and playable at '+width+' × '+he
   expect(errors).toEqual([]);
 });
 test('camera denial offers a playable fallback',async({page})=>{
-  await page.addInitScript(()=>{navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('Denied','NotAllowedError');};});
+  await page.addInitScript(()=>{const devices=navigator.mediaDevices ?? {};
+    if (!navigator.mediaDevices) Object.defineProperty(navigator,'mediaDevices',{value:devices});
+    devices.getUserMedia=async()=>{throw new DOMException('Denied','NotAllowedError');};});
   await page.goto('/');
   await page.getByRole('button',{name:'Use camera',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Camera unavailable'})).toBeVisible();
   await page.getByRole('button',{name:'Play now'}).click();
   await expect(page.locator('#overlay')).toBeHidden();
 });
-test('solo shell reloads offline after service worker activation',async({page,context,browserName})=>{
-  test.skip(browserName!=='chromium','Offline network emulation is verified with Chromium.');
+test('solo shell reloads offline after service worker activation',async({page,context})=>{
+
   await page.goto('/');
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);

@@ -20,7 +20,9 @@ test('synthetic camera calibrates, controls pieces and recovers after tracking l
     `
   }));
   await page.addInitScript(()=>{
-    navigator.mediaDevices.getUserMedia=async()=>{
+    const devices=navigator.mediaDevices ?? {};
+    if (!navigator.mediaDevices) Object.defineProperty(navigator,'mediaDevices',{value:devices});
+    devices.getUserMedia=async()=>{
       const canvas=document.createElement('canvas');
       canvas.width=320;canvas.height=240;
       const ctx=canvas.getContext('2d');
@@ -36,6 +38,8 @@ test('synthetic camera calibrates, controls pieces and recovers after tracking l
     };
   });
   await page.goto('/');
+  const canCapture=await page.evaluate(()=>typeof HTMLCanvasElement.prototype.captureStream==='function');
+  test.skip(!canCapture,'This browser build does not expose canvas.captureStream for generated camera frames.');
   await page.getByRole('button',{name:'Use camera',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Motion controls ready'})).toBeVisible({timeout:10000}).catch(async error=>{
     console.log(await page.locator('video').evaluate(v=>({time:v.currentTime,state:v.readyState,paused:v.paused,width:v.videoWidth,status:document.querySelector('#tracking').textContent})));
