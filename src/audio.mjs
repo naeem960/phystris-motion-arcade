@@ -3,7 +3,7 @@ const roots=[130.81,155.56,116.54,103.83];
 const lead=[0,7,12,7,3,0,10,7,0,7,15,12,3,7,10,0];
 const notes={
   move:[220],rotate:[400,530],hold:[330,450],lock:[110,72],clear:[392,523,659],
-  combo:[466,587,698,932],attack:[190,125,85],count:[330],start:[523,659],
+  recognized:[660,880],combo:[466,587,698,932],attack:[190,125,85],count:[330],start:[523,659],
   won:[523,659,784,1047],lost:[330,247,165]
 };
 export function unlock() {

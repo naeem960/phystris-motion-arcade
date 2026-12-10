@@ -7,7 +7,7 @@ try{
   page.on('requestfailed',request=>console.log('Failed request:',request.url(),request.failure()?.errorText));
   await page.goto(baseURL);
   await page.getByRole('button',{name:'Use camera',exact:true}).click();
-  await page.waitForFunction(()=>/Show both shoulders|Hold still/.test(document.querySelector('#tracking').textContent),null,{timeout:45000});
+  await page.waitForFunction(()=>/Body not detected|Partial body detected|Shoulders detected/.test(document.querySelector('#tracking').textContent),null,{timeout:45000});
   console.log('Real MediaPipe model processed Chromium-generated camera frames.');
   await page.getByRole('button',{name:'Play without camera'}).click();
   await page.locator('#overlay').waitFor({state:'hidden'});

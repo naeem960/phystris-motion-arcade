@@ -2,8 +2,8 @@ const version = '0.10.21';
 const base = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@' + version;
 const model = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
 export class Camera {
-  constructor(video, receive, failed) {
-    Object.assign(this,{ video, receive, failed, closed: false, request: 0 });
+  constructor(video, receive, failed, status=()=>{}) {
+    Object.assign(this,{ video, receive, failed, status, closed: false, request: 0 });
   }
   async start() {
     try {
@@ -17,6 +17,7 @@ export class Camera {
         if (!this.closed) this.fail(new Error('Camera disconnected.'));
       });
       this.video.srcObject = stream;
+      this.status('Camera live · loading pose detection');
       await this.video.play();
       const {FilesetResolver,PoseLandmarker} = await import(base + '/vision_bundle.mjs');
       if (this.closed) return;
@@ -29,6 +30,7 @@ export class Camera {
       try { this.detector = await create('GPU'); }
       catch { if (!this.closed) this.detector = await create('CPU'); }
       if (this.closed) { this.detector?.close(); return; }
+      this.status('Camera live');
       let next = 0, frame = -1;
       const loop = now => {
         if (this.closed) return;

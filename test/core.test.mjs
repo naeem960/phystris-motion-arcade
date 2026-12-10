@@ -145,3 +145,17 @@ test('chill, workout, survival, and daily expose distinct progression rules',()=
   daily.lock();
   assert.equal(daily.state,'won');
 });
+
+test('standing squat and jump use detected shoulders and hips with full-body tracking enabled',()=>{
+  function actions(upper,y,hip){
+    const tracker=new Gestures({upper});
+    const standing={...neutral,full:true,hip:.58};
+    for(let i=0;i<12;i++)tracker.calibrate(standing);
+    return Array.from({length:15},(_,i)=>tracker.update({...standing,y,hip},50*i)).filter(Boolean);
+  }
+  assert.ok(actions(false,.56,.73).every(x=>x==='down'));
+  assert.ok(actions(false,.56,.73).length>0);
+  assert.deepEqual(actions(false,.26,.46),['drop']);
+  assert.deepEqual(actions(true,.56,.73),[]);
+  assert.deepEqual(actions(true,.26,.46),[]);
+});
