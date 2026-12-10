@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 const files=['index.html','style.css','icon.svg','manifest.webmanifest','src','_headers'];
 await mkdir('dist',{recursive:true});
 await Promise.all(files.map(path=>cp(path,'dist/'+path,{recursive:true})));
-const sources=['app','audio','camera','engine','gestures','render','storage'].map(x=>'src/'+x+'.mjs');
+const sources=['app','audio','camera','engine','gestures','online','render','storage'].map(x=>'src/'+x+'.mjs');
 const digest=createHash('sha256');
 for(const file of [...files.filter(x=>x!=='src'),...sources,'sw.js']) digest.update(await readFile(file));
 const worker=(await readFile('sw.js','utf8')).replace('phystris-shell-v1','phystris-shell-'+digest.digest('hex').slice(0,12));

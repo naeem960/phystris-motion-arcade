@@ -42,7 +42,7 @@ test('synthetic camera calibrates, controls pieces and recovers after tracking l
   test.skip(!canCapture,'This browser build does not expose canvas.captureStream for generated camera frames.');
   await page.getByRole('button',{name:'Use camera',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Motion controls ready'})).toBeVisible({timeout:10000}).catch(async error=>{
-    console.log(await page.locator('video').evaluate(v=>({time:v.currentTime,state:v.readyState,paused:v.paused,width:v.videoWidth,status:document.querySelector('#tracking').textContent})));
+    console.log(await page.locator('#video').evaluate(v=>({time:v.currentTime,state:v.readyState,paused:v.paused,width:v.videoWidth,status:document.querySelector('#tracking').textContent})));
     throw error;
   });
   await page.getByRole('button',{name:'Start motion game'}).click();
@@ -55,5 +55,5 @@ test('synthetic camera calibrates, controls pieces and recovers after tracking l
   await expect(page.locator('#overlay')).toBeHidden();
   await page.getByRole('button',{name:'Camera off',exact:true}).click();
   await expect(page.locator('#tracking')).toHaveText('Camera off');
-  expect(await page.locator('video').evaluate(video=>video.srcObject)).toBeNull();
+  expect(await page.locator('#video').evaluate(video=>video.srcObject)).toBeNull();
 });

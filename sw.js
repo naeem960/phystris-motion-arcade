@@ -1,6 +1,6 @@
 const name='phystris-shell-v1';
 const shell=['./','./index.html','./style.css','./manifest.webmanifest','./icon.svg',
-  ...['app','camera','engine','gestures','render','storage','audio'].map(id=>'./src/'+id+'.mjs')];
+  ...['app','camera','engine','gestures','render','storage','audio','online'].map(id=>'./src/'+id+'.mjs')];
 self.addEventListener('install',event=>event.waitUntil(caches.open(name).then(cache=>cache.addAll(shell))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   for(const key of await caches.keys()) if(key.startsWith('phystris-shell-') && key!==name) await caches.delete(key);

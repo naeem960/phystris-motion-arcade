@@ -1,5 +1,8 @@
 import {shapes} from './engine.mjs';
-const palette = ['','#37e6b4','#ffcd6a','#b386ff','#ff648a','#75dc72','#6ca7ff','#ff965c','#67718e'];
+const themes={neon: ['','#37e6b4','#ffcd6a','#b386ff','#ff648a','#75dc72','#6ca7ff','#ff965c','#67718e'],ember:['','#ffae5e','#ffe185','#fc7794','#e44f60','#f9a68a','#a88ffc','#f48042','#786285'],ice:['','#5cffe8','#d3f2ff','#86a4ff','#f598df','#9ae8c9','#78cfff','#cabeff','#596592']};
+export const themeNames={neon:'Neon',ember:'Ember',ice:'Glacier'};
+let palette=themes.neon;
+export function applyTheme(theme){palette=themes[theme]??themes.neon;}
 export function renderer(canvas) {
   const ctx = canvas.getContext('2d');
   let unit = 26, width = 10, height = 20;
@@ -17,7 +20,7 @@ export function renderer(canvas) {
     ctx.strokeStyle='#10132550';ctx.strokeRect(bx+3.5,by+5.5,side-7,side-10);
   }
   return {
-    draw(game, flash = 0) {
+    draw(game, flash = 0,progress = 0) {
       width=game.width; height=game.height;
       const size=Math.max(12,Math.round(canvas.clientWidth*(devicePixelRatio || 1)/width));
       if (size !== unit || canvas.width !== size*width || canvas.height !== size*height) {
@@ -38,7 +41,14 @@ export function renderer(canvas) {
       if (flash>0) {
         ctx.globalAlpha=flash;
         ctx.fillStyle='#a7ffe5';
-        for(const row of game.cleared) ctx.fillRect(0,row*unit,canvas.width,unit);
+        for(const row of game.cleared) {
+          ctx.fillRect(0,row*unit,canvas.width,unit);
+          for(let i=0;i<width*3;i++) {
+            const x=(i+.5)*unit/3+Math.sin(i*17)*progress*unit*2;
+            const y=(row+.5)*unit-Math.abs(Math.cos(i*13))*progress*unit*2.8;
+            ctx.fillStyle=palette[1+i%7];ctx.fillRect(x,y,Math.max(2,unit*.12),Math.max(2,unit*.12));
+          }
+        }
         ctx.globalAlpha=1;
       }
     }

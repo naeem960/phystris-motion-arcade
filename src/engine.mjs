@@ -24,7 +24,7 @@ export class Game {
   constructor({ mode = 'classic', seed = Date.now(), width = 10, height = 20 } = {}) {
     Object.assign(this, { mode, width, height, board: Array.from({length: height}, () => Array(width).fill(0)),
       seed: seed >>> 0 || 1, score: 0, lines: 0, level: 1, combo: -1, placed: 0, elapsed: 0,
-      fall: 0, grounded: 0, resets: 0, held: null, usedHold: false, state: 'playing', queue: [], cleared: [], activity: 0 });
+      fall: 0, grounded: 0, resets: 0, held: null, usedHold: false, state: 'playing', queue: [], cleared: [], activity: 0, totalMotion: 0 });
     this.fill();
     this.spawn();
   }
@@ -99,7 +99,7 @@ export class Game {
         break;
       }
     }
-    if (motion && result) this.activity++;
+    if (motion && result) {this.activity++;this.totalMotion++;}
     return result;
   }
   lock() {

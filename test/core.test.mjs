@@ -100,3 +100,48 @@ test('settings round trip and handle inaccessible storage',()=>{
   assert.deepEqual(read('settings',{},storage),{sensitivity:1.3});
   assert.equal(read('settings','fallback',{getItem(){throw Error();}}),'fallback');
 });
+
+test('posture baseline tolerates intermittent confidence and a wider image scale',()=>{
+  const g=new Gestures();
+  for(let i=0;i<11;i++){
+    assert.equal(g.calibrate({...neutral,x:.5+(i%3-1)*.005},1.7),false);
+    assert.equal(g.calibrate(null,1.7),false);
+  }
+  assert.equal(g.calibrate(neutral,1.7),true);
+  assert.ok(g.base.noise>0);
+  for(let i=0;i<15;i++){
+    const j=(i%3-1)*.02;
+    assert.equal(g.update({...neutral,x:.5+j,width:.35},i*55,1.7),'');
+  }
+});
+test('after a video stall a held arm cannot trigger until neutral returns',()=>{
+  const g=calibrated();
+  g.update(neutral,0);
+  const raised={...neutral,right:1.1};
+  for(let i=0;i<10;i++)assert.equal(g.update(raised,1000+i*60),'');
+  for(let i=0;i<10;i++)g.update(neutral,1600+i*60);
+  const actions=Array.from({length:15},(_,i)=>g.update(raised,2200+i*60)).filter(Boolean);
+  assert.deepEqual(actions,['cw']);
+});
+
+test('chill, workout, survival, and daily expose distinct progression rules',()=>{
+  const chill=new Game({mode:'chill',seed:9});
+  for(let i=0;i<60;i++)chill.tick(1000/60);
+  assert.equal(chill.piece.y,-1);
+  const workout=new Game({mode:'workout',width:6,height:10,seed:9});
+  for(let i=0;i<8;i++)workout.action(i%2?'left':'right',true);
+  workout.board[9]=[0,0,0,0,8,8];
+  workout.piece={cells:shapes[0],id:0,x:0,y:8};
+  workout.lock();
+  assert.equal(workout.activity,0);assert.equal(workout.totalMotion,8);assert.equal(workout.score,350);
+  const survival=new Game({mode:'survival',seed:9});
+  survival.placed=4;
+  survival.action('drop');
+  assert.equal(survival.board.at(-1).filter(cell=>cell===8).length,9);
+  const daily=new Game({mode:'daily',width:6,height:10,seed:hash('2026-12-11')});
+  daily.lines=11;
+  daily.board[9]=[0,0,0,0,8,8];
+  daily.piece={cells:shapes[0],id:0,x:0,y:8};
+  daily.lock();
+  assert.equal(daily.state,'won');
+});

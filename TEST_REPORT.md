@@ -11,3 +11,9 @@ The opt-in Chromium smoke test fetched the real MediaPipe runtime, WASM and mode
 ## Reproduction
 
 Run npm ci, npx playwright install, and npm run test:e2e. The tests write screenshots to test-results. To smoke-test real model loading against an accessible server, run node scripts/vision-smoke.mjs followed by the server URL.
+
+## Online release candidate
+
+The Playwright matrix recorded 27 passes and 3 capability or fixture skips across Chromium, Firefox and WebKit. Two independent browser contexts played a real server-backed match in all three engines, including invite join, a synchronized start, score and opponent board updates, page reload and reconnect, results, and a rematch. Chromium also passed the generated WebRTC media test, including both-player consent, microphone mute state, camera mute, and consent withdrawal. The synthetic WebRTC fixture is Chromium-only. Windows WebKit skipped the generated motion camera test because it lacks canvas.captureStream. Permission-denial and offline-shell tests passed in all three engines.
+
+Node passed 17 tests covering the game, motion, all solo mode rules, server play, replay protection, reconnect, video signaling consent, ranking persistence, request origin checks and payload rejection. Wrangler dry-run recognized the static assets and the SQLite Durable Object binding. The updated real MediaPipe smoke again processed synthetic camera frames. Chromium solo rendering measured 16.7 ms median and p95 over 121 samples after the camera was disabled. Physical human movement, cross-network WebRTC, and production online tests remain outstanding.
